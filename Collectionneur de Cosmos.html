@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collectionneur de Cosmos</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060813;--pn:rgba(14,18,42,.86);--ln:rgba(140,160,255,.2);--tx:#e9ecff;--mu:#8a92c8;--ac:#ffcf6b;--bl:#6bd6ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--tx);font:14px "Space Grotesk",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+#cv{position:fixed;left:0;top:env(safe-area-inset-top,0px);bottom:0;right:420px;background:radial-gradient(ellipse at 16% 26%,var(--n1),transparent 60%),radial-gradient(ellipse at 84% 74%,var(--n2),transparent 58%),radial-gradient(ellipse at 50% 42%,var(--n3),#050611 80%);transition:--n1 4s,--n2 4s,--n3 4s;cursor:pointer;touch-action:manipulation}
+#cv canvas{display:block}
+@property --n1{syntax:"<color>";inherits:true;initial-value:#2a1a6e}@property --n2{syntax:"<color>";inherits:true;initial-value:#10305e}@property --n3{syntax:"<color>";inherits:true;initial-value:#14123a}
+#tip{position:fixed;z-index:8;width:min(340px,92vw);background:rgba(10,13,34,.97);border:1px solid var(--bl);border-radius:12px;padding:12px 14px;pointer-events:none;display:none;box-shadow:0 10px 40px #000a;line-height:1.45}#tip h4{color:var(--ac);font-size:15px;margin-bottom:4px}#tip p{color:var(--mu);margin-bottom:8px}#tip div{display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-top:1px solid var(--ln)}#tip div span{color:var(--mu)}
+.gold{position:fixed;z-index:6;font-size:36px;cursor:pointer;animation:pop .8s infinite alternate;filter:drop-shadow(0 0 12px #ffcf6b)}@keyframes pop{to{transform:scale(1.3)}}
+#hud{position:absolute;top:14px;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 14px #000}
+#mat{font-size:clamp(30px,6vw,56px);font-weight:700;color:var(--ac);letter-spacing:-.02em}
+#ps{color:var(--bl);font-weight:600}#tier{color:var(--mu);margin-top:2px}
+#ts{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(520px,92%);pointer-events:none}
+.t{background:rgba(14,18,42,.92);border:1px solid var(--ac);padding:10px 14px;border-radius:10px;margin-top:6px;line-height:1.4;animation:in .4s,out .6s 7s forwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}@keyframes out{to{opacity:0}}
+.fl{position:fixed;color:var(--ac);font-weight:700;pointer-events:none;animation:up .9s forwards;text-shadow:0 0 8px #000;z-index:5}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+#side{position:fixed;right:0;top:env(safe-area-inset-top,0px);bottom:0;width:420px;display:flex;flex-direction:column;background:var(--pn);border-left:1px solid var(--ln);backdrop-filter:blur(10px)}
+nav{display:flex;border-bottom:1px solid var(--ln)}
+nav button{flex:1;padding:11px 2px;background:none;border:0;color:var(--mu);font:inherit;font-weight:600;cursor:pointer;border-bottom:2px solid transparent}
+nav button.on{color:var(--ac);border-color:var(--ac)}
+#list{flex:1;overflow:auto;padding:8px}
+.r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 12px;margin-bottom:6px;border:1px solid var(--ln);border-radius:10px;background:rgba(255,255,255,.04);cursor:pointer}
+.r:hover{border-color:var(--bl)}.r.x{opacity:.45}
+.r em{font-style:normal;color:var(--ac);text-align:right;font-weight:600}
+.r small{grid-column:1/3;color:var(--mu)}.r i{font-style:normal;color:var(--bl)}
+.bx{display:flex;gap:6px;margin-bottom:8px}.bx button{flex:1;padding:6px;background:none;border:1px solid var(--ln);border-radius:8px;color:var(--mu);font:inherit;cursor:pointer}.bx button.on{color:var(--bg);background:var(--bl);border-color:var(--bl)}
+.in{padding:8px 4px 12px;color:var(--mu);line-height:1.5}.in b{color:var(--ac)}
+.a{display:inline-block;width:calc(50% - 4px);margin:2px;padding:6px 8px;border:1px solid var(--ln);border-radius:8px;font-size:12px;opacity:.35}.a.o{opacity:1;border-color:var(--ac)}
+.lg{padding:8px 4px;color:var(--tx);line-height:1.5;border-bottom:1px solid var(--ln)}
+#intro{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(4,6,16,.94);padding:16px}
+#intro div{max-width:460px;text-align:center}
+#intro h1{font-size:clamp(28px,7vw,42px);margin-bottom:8px;color:var(--ac)}
+#intro p{color:var(--mu);margin-bottom:18px;line-height:1.5}
+#intro button{display:block;width:100%;margin-top:8px;padding:12px;border-radius:10px;border:1px solid var(--ln);background:rgba(255,255,255,.05);color:var(--tx);font:inherit;cursor:pointer}
+#intro button:hover{border-color:var(--ac)}#intro small{color:var(--mu)}
+@media(max-width:800px){#cv{right:0;bottom:56%}#side{width:100%;top:44%;border-left:0;border-top:1px solid var(--ln)}#tip{left:8px!important;top:calc(env(safe-area-inset-top,0px) + 8px)!important}nav button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.t,.fl{animation-duration:.01s}}
+</style></head><body>
+<div id="cv"><div id="hud"><div id="mat">0</div><div id="ps"></div><div id="tier"></div></div><div id="ts"></div></div>
+<div id="side"><nav><button data-t="0">Outils</button><button data-t="1">Améliorations</button><button data-t="2">Âme</button><button data-t="3">Succès</button><button data-t="4">Journal</button></nav><div id="list"></div></div>
+<div id="tip"></div><div id="intro"><div><h1>Collectionneur de Cosmos</h1><p>Tu n’es qu’un grain de poussière dans le vide. Attire la matière : cailloux, astéroïdes, lunes, étoiles… et grossis jusqu’à devenir un trou noir. Choisis le rythme de ton voyage :</p>
+<button data-d="0">Détendu<br><small>Coûts doux, progression rapide : une aventure plus courte</small></button>
+<button data-d="1">Équilibré<br><small>Le rythme recommandé</small></button>
+<button data-d="2">Épique<br><small>Coûts élevés, progression lente : une très longue quête</small></button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=q=>document.querySelector(q);
+const G=[["Pelle",15,.1],["Râteau magnétique",100,1],["Tamis géant",1100,8],["Pelleteuse",12e3,47],["Foreuse atomique",13e4,260],["Drone moissonneur",14e5,1400],["Aimant orbital",2e7,7800],["Siphon planétaire",33e7,44e3],["Trou de ver",51e8,26e4],["Moissonneur stellaire",75e9,16e5],["Collecteur galactique",1e12,1e7],["Pinceau de Création",17e12,65e6]];
+const GR=[1.11,1.13,1.15],SP=[1.6,1,.7],DN=["Détendu","Équilibré","Épique"];
+const TI=[[0,"Grain de sable",0xe8d6a0],[2,"Caillou",0xa09890],[4,"Rocher",0x8a6f5a],[6,"Montagne",0x6b9a5a],[8,"Planète",0x3fa0ff],[11,"Étoile",0xffb347],[14,"Nébuleuse",0xb36bff],[17,"Galaxie",0x6bd6ff],[20,"Univers",0xfff2b0]];
+const PU=[["Mémoire des mains","Clic ×2 par niveau",1,1.9,99],["Âme productive","Production ×1,25 par niveau",2,1.8,99],["Négociateur cosmique","Coûts −4 % par niveau (max 10)",3,2,10],["Héritage","Démarre chaque vie avec de la matière",2,2.2,99],["Sagesse","+10 % d’éclats par réincarnation",5,2.2,99]];
+const ST=[[0,"Le vide. Puis un grain de sable. Tu es le Collectionneur : tout ce qui existe finira dans ta main."],[1e3,"Les grains deviennent des tas. Au loin, une montagne te sourit."],[1e6,"Ta main ne suffit plus. Les outils travaillent pour toi."],[1e9,"Une planète entière se laisse tamiser. Ses mers ont un goût de sel et de souvenirs."],[1e12,"Les étoiles s’éteignent une à une dans ton filet. Quelqu’un te regarde, derrière."],[1e15,"Une voix : « Pourquoi collectionner ? » Tu ne sais pas. Tu continues."],[1e18,"Il ne reste que toi et ce que tu as ramassé. Tu comprends : tu ramasses pour recommencer."],[1e21,"Le cosmos tient dans ta paume. Tu l’ouvres. Un grain de sable en tombe. Tout recommence, en plus fort."]];
+G.length=0;G.push(["Poussière cosmique",15,.1,"Des grains de poussière, attirés par ta gravité naissante, se collent à toi."],["Micrométéorites",100,1,"De minuscules projectiles qui s’écrasent sur toi sans cesse."],["Météorites",1100,8,"Des blocs de roche et de fer qui s’incrustent dans ta surface."],["Astéroïdes",12e3,47,"De vrais astéroïdes en collision : chaque impact t’ajoute de la masse."],["Comètes",13e4,260,"Des boules de glace qui t’apportent eau et matière volatile."],["Planétoïdes",14e5,1400,"De petits mondes entiers qui fusionnent avec toi."],["Lunes capturées",2e7,7800,"Tu captures des lunes, puis tu les désagrèges lentement."],["Planètes errantes",33e7,44e3,"Des planètes sans étoile, avalées par ton champ gravitationnel."],["Géantes gazeuses",51e8,26e4,"Des masses d’hydrogène qui s’enroulent en spirale vers toi."],["Étoiles mortes",75e9,16e5,"Des cadavres stellaires dont tu récupères tout le noyau."],["Étoiles à neutrons",1e12,1e7,"Une matière si dense qu’une cuillère pèserait une montagne."],["Trous noirs",17e12,65e6,"Tu les fais fusionner avec toi : l’espace tremble d’ondes gravitationnelles."],["Quasars",29e13,42e7,"Des cœurs de galaxies si brillants qu’ils nourrissent ton appétit."],["Amas de galaxies",49e14,27e8,"Des milliers de galaxies liées entre elles, attirées vers toi."],["Singularité primordiale",83e15,18e9,"Un point de densité infinie, vestige du tout premier instant."]);
+TI.length=0;TI.push([0,"Grain de poussière",0xcdbfa0,0xcdbfa0],[2,"Caillou",0xa09890,0xb0a8a0],[4,"Astéroïde",0x8a6f5a,0xb08a6a],[6,"Planétoïde",0x7a8a6a,0x9ab08a],[9,"Planète",0x3fa0ff,0x4fb0ff],[12,"Géante gazeuse",0xd9a066,0xffb070],[15,"Étoile",0xffb347,0xffa030],[18,"Étoile à neutrons",0x9fd8ff,0x6bb0ff],[21,"Trou noir",0x07040f,0xff7a2a],[24,"Trou noir supermassif",0x020106,0xb050ff]);
+const NB=[["#2a1a6e","#10305e","#14123a"],["#3a1f7a","#0f3a6a","#171346"],["#4a1d82","#16406e","#1b1250"],["#5a1f8a","#7a1f5a","#1d1050"],["#6a2aa0","#0f5a7a","#1a1458"],["#8a2a8a","#a04a1f","#240f48"],["#a02a6a","#c0601f","#2a0f3a"],["#2a5ac0","#7a2ac0","#101040"],["#4a1a8a","#c04a1a","#0a0618"],["#7a1ab0","#ff7a1a","#040208"]];
+const MS=[10,25,50,100,150,200,300];
+PU.length=0;PU.push(["Mémoire des mains","Chaque niveau augmente la puissance de tes clics, pour toujours.",1,1.9,99,l=>"clic ×"+(1+l)],["Âme productive","Chaque niveau multiplie toute ta production par 1,25.",2,1.8,99,l=>"production ×"+Math.pow(1.25,l).toFixed(2).replace(".",",")],["Négociateur cosmique","Réduit le prix de tous les outils (max 10 niveaux).",3,2,10,l=>"coûts −"+4*l+" %"],["Héritage","Chaque nouvelle vie démarre avec de la matière déjà collectée.",2,2.2,99,l=>l?"départ avec "+f(100*Math.pow(8,l)):"aucun départ"],["Sagesse","Tu gagnes plus d’éclats d’âme à chaque réincarnation.",5,2.2,99,l=>"+"+10*l+" % d’éclats"],["Fortune stellaire","Les météores dorés rapportent plus et la frénésie dure plus longtemps.",4,2.1,99,l=>"récompense ×"+Math.pow(1.5,l).toFixed(2).replace(".",",")],["Accélération temporelle","Le temps passé hors-ligne rapporte davantage (max 5 niveaux).",3,1.9,5,l=>"hors-ligne "+(50+10*l)+" %"]);
+ST.length=0;ST.push([0,"Le vide. Puis une poussière : toi. Chaque grain que tu attires te rend un peu plus lourd, un peu plus réel."],[1e3,"Les grains se collent entre eux. Tu es un caillou, et ta gravité commence à compter."],[1e6,"Les astéroïdes tombent sur toi comme une pluie. Tu grossis à chaque impact."],[1e9,"Tu es une planète. Des lunes dansent autour de toi. Tu te sens seul, et immense."],[1e12,"Tu gonfles en géante gazeuse aux tempêtes sans fin. Quelqu’un te regarde, derrière l’obscurité."],[1e15,"Ton cœur s’embrase : tu es une étoile. Tout ce qui passe près de toi devient lumière."],[1e18,"Tu t’effondres sur toi-même. Une voix : « Pourquoi grossir ? » Tu ne sais pas. Tu continues."],[1e21,"Tu es un trou noir. La lumière elle-même hésite à t’approcher."],[1e24,"Les galaxies tournent autour de toi. Tu l’ouvres, le cosmos : une poussière en tombe. Tout recommence, en plus fort."]);
+const SU=["","k","M","Md","B","Bd","T","Td","Qa","Qi","Sx","Sp"];
+function f(x){if(x<1e3)return x<10&&x%1?x.toFixed(1).replace(".",","):Math.floor(x)+"";const e=Math.floor(Math.log10(x)/3);if(e>=SU.length)return x.toExponential(2).replace(".",",").replace("e+","e");return(x/Math.pow(1e3,e)).toFixed(2).replace(".",",")+SU[e]}
+const U=[];
+G.forEach((g,i)=>[[1,50,2],[10,2e3,2],[40,1e5,3],[100,1e7,3],[200,1e9,5]].forEach(([q,k,x],j)=>U.push({id:"g"+i+j,q:i,x,c:g[1]*k,n:g[0]+" "+"I".repeat(j+1),d:g[0]+" ×"+x,f:()=>s.n[i]>=q})));
+for(let k=0;k<7;k++){const c=100*Math.pow(30,k);U.push({id:"c"+k,q:-1,k:1,x:2,c,n:"Doigts d’acier "+(k+1),d:"Clic ×2",f:()=>s.t>=c/4})}
+for(let k=0;k<9;k++){const c=5e4*Math.pow(80,k);U.push({id:"x"+k,q:-1,x:1.5,c,n:"Résonance cosmique "+(k+1),d:"Toute la production ×1,5",f:()=>s.t>=c/5})}
+const A=[];
+G.forEach((g,i)=>[1,25,100].forEach(q=>A.push({id:"a"+i+"_"+q,n:g[0]+" ×"+q,f:()=>s.n[i]>=q})));
+for(let k=3;k<=27;k+=3)A.push({id:"t"+k,n:"Collecter 10^"+k,f:()=>s.T>=Math.pow(10,k)});
+[100,1e3,1e4,1e5,1e6].forEach(q=>A.push({id:"c"+q,n:q+" clics",f:()=>s.c>=q}));
+[1,5,20,50,100].forEach(q=>A.push({id:"r"+q,n:q+" réincarnation"+(q>1?"s":""),f:()=>s.r>=q}));
+TI.forEach((t,i)=>i&&A.push({id:"ti"+i,n:"Devenir : "+t[1],f:()=>s.T>=Math.pow(10,t[0])}));
+[1,10,50].forEach(q=>A.push({id:"gm"+q,n:q+" météore"+(q>1?"s":"")+" doré"+(q>1?"s":""),f:()=>s.gm>=q}));
+[10,25,50].forEach(q=>A.push({id:"up"+q,n:q+" améliorations",f:()=>Object.keys(s.u).length>=q}));
+A.push({id:"all",n:"Tous les outils possédés",f:()=>s.n.every(v=>v>0)});
+[1,3,5].forEach(q=>A.push({id:"pu"+q,n:"Âme : "+q+" bonus au niveau 5",f:()=>s.pu.filter(v=>v>=5).length>=q}));
+const def=()=>({m:0,t:0,T:0,n:Array(G.length).fill(0),u:{},pu:Array(PU.length).fill(0),sh:0,sp:0,r:0,c:0,a:{},d:-1,st:0,lg:[],pg:Array(G.length).fill(0),gm:0,last:Date.now()});
+let s,tab=0,buy=1,armed=0,armed2=0,last="",PR=0,CV=1,GM=[],GP=[],fz=0,tipSel="",MM=1,curTier=-1;
+try{s=Object.assign(def(),JSON.parse(localStorage.getItem("cosmos1")))}catch(e){s=def()}
+["n","pu","pg"].forEach(k=>{const L=k=="pu"?PU.length:G.length;while(s[k].length<L)s[k].push(0)});
+const save=()=>{try{s.last=Date.now();localStorage.setItem("cosmos1",JSON.stringify(s))}catch(e){}};
+const mile=n=>Math.pow(2,[10,25,50,100,150,200,300].filter(v=>n>=v).length);
+const disc=()=>1-.04*s.pu[2];
+const costN=(i,k)=>{const g=GR[s.d];return G[i][1]*Math.pow(g,s.n[i])*(Math.pow(g,k)-1)/(g-1)*disc()};
+const maxK=i=>{const g=GR[s.d],c=G[i][1]*Math.pow(g,s.n[i])*disc();return Math.max(0,Math.floor(Math.log(1+s.m*(g-1)/c)/Math.log(g)))};
+const gain=()=>Math.floor(Math.sqrt(s.t/1e9)*(1+.1*s.pu[4]));
+const pc=i=>Math.ceil(PU[i][2]*Math.pow(PU[i][3],s.pu[i]));
+function calc(){if(s.d<0)return;GM=G.map(()=>1);let gl=1,ck=1;
+U.forEach(u=>{if(s.u[u.id]){if(u.q>=0)GM[u.q]*=u.x;else if(u.k)ck*=u.x;else gl*=u.x}});
+MM=(1+.05*s.sh)*(1+.02*Object.keys(s.a).length)*gl*Math.pow(1.25,s.pu[1])*SP[s.d];
+PR=0;G.forEach((g,i)=>{GP[i]=s.n[i]*g[2]*mile(s.n[i])*GM[i]*MM;PR+=GP[i]});
+CV=ck*(1+s.pu[0])*(1+PR*.03)*(1+.05*s.sh)*SP[s.d]}
+function add(v){s.m+=v;s.t+=v;s.T+=v}
+function toast(h,long){const d=document.createElement("div");d.className="t";d.textContent=h;$("#ts").appendChild(d);setTimeout(()=>d.remove(),long?9000:7700)}
+function reinc(){const g=gain();if(g<1)return;s.sh+=g;s.sp+=g;s.r++;s.m=s.pu[3]?100*Math.pow(8,s.pu[3]-1)*8:0;s.t=0;s.n.fill(0);s.u={};calc();toast("✨ Réincarnation : +"+g+" éclats d’âme. Tu renais plus fort.",1)}
+function render(force){let h="";
+if(tab==0){h+='<div class="bx">'+[1,10,0].map(k=>`<button data-k="${k}" class="${buy==k?"on":""}">${k?"×"+k:"Max"}</button>`).join("")+"</div>";
+let top=0;s.n.forEach((n,i)=>{if(n>0)top=i});
+G.forEach((g,i)=>{if(i>top+1)return;const k=buy||Math.max(1,maxK(i)),c=costN(i,k),e=g[2]*mile(s.n[i])*GM[i]*MM;
+h+=`<div class="r${s.m>=c?"":" x"}" data-b="${i}"><b>${g[0]} <i>${s.n[i]}</i></b><em>${buy?"":"×"+k+" · "}${f(c)}</em><small>${f(e)}/s chacun · total ${f(e*s.n[i])}/s</small></div>`})}
+else if(tab==1){const L=U.filter(u=>!s.u[u.id]&&u.f()).sort((a,b)=>a.c-b.c).slice(0,10);
+h=L.length?L.map(u=>`<div class="r${s.m>=u.c?"":" x"}" data-u="${u.id}"><b>${u.n}</b><em>${f(u.c)}</em><small>${u.d}</small></div>`).join(""):'<div class="in">Aucune amélioration pour l’instant. Achète des outils pour en débloquer.</div>'}
+else if(tab==2){const g=gain();
+h=`<div class="in">Éclats d’âme disponibles : <b>${s.sp}</b><br>Total gagné : ${s.sh} (production +${5*s.sh} %)<br>Réincarnations : ${s.r} · Difficulté : ${DN[s.d]}</div>
+<div class="r${g?"":" x"}" data-rb="1"><b>Se réincarner</b><em>+${g} éclats</em><small>${armed?"Touche encore pour confirmer : outils et matière repartent à zéro.":"Repars de zéro avec des bonus permanents (dès 1 milliard de matière)."}</small></div>`+
+PU.map((p,i)=>`<div class="r${s.sp>=pc(i)&&s.pu[i]<p[4]?"":" x"}" data-p="${i}"><b>${p[0]} <i>niv. ${s.pu[i]}</i></b><em>${s.pu[i]>=p[4]?"Max":pc(i)+" éclats"}</em><small>${p[1]}</small></div>`).join("")+
+`<div class="r x" data-reset="1"><b>Nouvelle partie</b><em></em><small>${armed2?"Touche encore pour tout effacer, y compris la difficulté.":"Efface toute la sauvegarde."}</small></div>`}
+else if(tab==3){const n=Object.keys(s.a).length;h=`<div class="in"><b>${n}</b> / ${A.length} succès · chacun donne +2 % de production</div>`+A.map(a=>`<div class="a${s.a[a.id]?" o":""}">${a.n}</div>`).join("")}
+else h=s.lg.length?s.lg.map(l=>`<div class="lg">${l}</div>`).join(""):'<div class="in">Ton histoire commence.</div>';
+if(h!==last||force){last=h;$("#list").innerHTML=h}}
+const pct=x=>(x*100).toFixed(x<.1?2:1).replace(".",",")+" %",xx=x=>"×"+(x<10?x.toFixed(2).replace(".",","):f(x));
+const dur=t=>!isFinite(t)?"—":t<1?"immédiat":t<60?Math.ceil(t)+" s":t<3600?Math.ceil(t/60)+" min":t<86400?(t/3600).toFixed(1).replace(".",",")+" h":Math.round(t/86400)+" j";
+const L=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`,tp=$("#tip"),wt=c=>s.m>=c?"immédiat":PR?dur((c-s.m)/PR):"—";
+function tipHTML(el){const D=el.dataset;
+if(D.b!==undefined){const i=+D.b,g=G[i],n=s.n[i],e=g[2]*mile(n)*GM[i]*MM,tot=e*n,nx=MS.find(v=>n<v),c=costN(i,1),e1=g[2]*mile(n+1)*GM[i]*MM*(n+1)-tot;
+return`<h4>${g[0]}</h4><p>${g[3]}</p>`+L("Possédés",n)+L("Production de base",f(g[2])+"/s")+L("Paliers",xx(mile(n)))+L("Améliorations",xx(GM[i]))+L("Bonus global",xx(MM))+L("Production unitaire",f(e)+"/s")+L("Production totale",f(tot)+"/s")+L("Part du total",PR?pct(tot/PR):"0 %")+L("Matière produite (à vie)",f(s.pg[i]))+L("Prochain palier",nx?nx+" possédés (×2)":"Tous atteints")+L("Prix suivant",f(c))+L("Gain du prochain achat","+"+f(e1)+"/s")+L("Disponible dans",wt(c))}
+if(D.u){const u=U.find(x=>x.id==D.u);let gn=0,w;
+if(u.q>=0){gn=GP[u.q]*(u.x-1);w=G[u.q][0]+" : "+f(GP[u.q])+"/s"}else if(u.k)w="Clic : "+f(CV)+" → "+f(CV*u.x);else{gn=PR*(u.x-1);w="Production : "+f(PR)+"/s"}
+return`<h4>${u.n}</h4><p>${u.d}</p>`+L("Effet",xx(u.x))+L("Cible actuelle",w)+(u.k?"":L("Gain immédiat","+"+f(gn)+"/s ("+(PR?pct(gn/PR):"0 %")+")"))+L("Prix",f(u.c))+L("Disponible dans",wt(u.c))+L("Amélioration",U.indexOf(u)+1+" / "+U.length)}
+if(D.p!==undefined){const i=+D.p,p=PU[i],l=s.pu[i],mx=l>=p[4];return`<h4>${p[0]}</h4><p>${p[1]}</p>`+L("Niveau",l+(p[4]<99?" / "+p[4]:""))+L("Effet actuel",p[5](l))+L(mx?"Niveau max":"Niveau suivant",mx?"—":p[5](l+1))+L("Prix",mx?"—":pc(i)+" éclats")+L("Éclats disponibles",s.sp)}}
+function tipShow(){const el=tipSel&&$("#list "+tipSel);if(!el){tp.style.display="none";return}tp.innerHTML=tipHTML(el);tp.style.display="block"}
+function tipPos(e){if(innerWidth<=800)return;tp.style.left=Math.max(8,e.clientX-tp.offsetWidth-16)+"px";tp.style.top=Math.min(Math.max(8,e.clientY-20),innerHeight-tp.offsetHeight-8)+"px"}
+$("#list").addEventListener("mouseover",e=>{const el=e.target.closest("[data-b],[data-u],[data-p]");if(!el){tipSel="";tipShow();return}const k=Object.keys(el.dataset)[0];tipSel=`[data-${k}="${el.dataset[k]}"]`;tipShow();tipPos(e)});
+$("#list").addEventListener("mousemove",tipPos);$("#list").addEventListener("mouseleave",()=>{tipSel="";tipShow()});
+$("#list").addEventListener("touchend",()=>setTimeout(()=>{tipSel="";tipShow()},3500));
+$("#list").addEventListener("click",e=>{const el=e.target.closest("[data-b],[data-u],[data-p],[data-rb],[data-reset],[data-k]");if(!el)return;const D=el.dataset;
+if(D.k!==undefined)buy=+D.k;
+else if(D.b!==undefined){const i=+D.b,k=buy||maxK(i);if(k>0&&s.m>=costN(i,k)){s.m-=costN(i,k);s.n[i]+=k}}
+else if(D.u){const u=U.find(u=>u.id==D.u);if(s.m>=u.c){s.m-=u.c;s.u[u.id]=1}}
+else if(D.p!==undefined){const i=+D.p;if(s.sp>=pc(i)&&s.pu[i]<PU[i][4]){s.sp-=pc(i);s.pu[i]++}}
+else if(D.rb){if(gain()<1)return;if(!armed){armed=1;setTimeout(()=>{armed=0},4000)}else{armed=0;reinc()}}
+else if(D.reset){if(!armed2){armed2=1;setTimeout(()=>{armed2=0},4000)}else{try{localStorage.removeItem("cosmos1")}catch(e){}s=def();location.reload()}}
+calc();render(1)});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=+b.dataset.t;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x==b));render(1)});
+document.querySelector("nav button").classList.add("on");
+document.querySelectorAll("#intro button").forEach(b=>b.onclick=()=>{s.d=+b.dataset.d;s.last=Date.now();$("#intro").remove();calc();save()});
+if(s.d>=0)$("#intro").remove();
+function doClick(x,y){const v=CV;add(v);s.c++;pulse=1;spawn();spawn();const d=document.createElement("div");d.className="fl";d.textContent="+"+f(v);d.style.left=x-10+"px";d.style.top=y-20+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),900)}
+let R,sc,cam,mesh,glow,stars,orb=[],pulse=0,tScale=.5,tCol,tG,nc,neb=[],ring,fl3=[],lp=0;
+function spawn(){if(!R||fl3.length>25)return;const T=THREE,m=new T.Mesh(new T.IcosahedronGeometry(.05+Math.random()*.06,0),new T.MeshStandardMaterial({color:0xb0a090,flatShading:true})),a=Math.random()*6.283;m.position.set(Math.cos(a)*7,(Math.random()-.5)*6,Math.sin(a)*3-1);sc.add(m);fl3.push({m})}
+function init3(){if(!window.THREE)return;const T=THREE,cv=$("#cv");
+R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));cv.prepend(R.domElement);
+sc=new T.Scene();cam=new T.PerspectiveCamera(50,1,.1,200);cam.position.z=5.5;
+const geo=new T.IcosahedronGeometry(1,4),p=geo.attributes.position;
+for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.09*Math.sin(x*5)*Math.sin(y*4+1)*Math.sin(z*6);p.setXYZ(i,x*k,y*k,z*k)}
+geo.computeVertexNormals();
+mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color:0xe8d6a0,roughness:.85,flatShading:true}));sc.add(mesh);
+sc.add(new T.AmbientLight(0x505080,1.1));const dl=new T.DirectionalLight(0xffffff,1.3);dl.position.set(3,4,5);sc.add(dl);
+const pl=new T.PointLight(0x6bd6ff,1.2,20);pl.position.set(-4,-2,3);sc.add(pl);
+const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d"),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,255,255,.9)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128);
+glow=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),color:0xe8d6a0,blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:.5}));glow.scale.set(5,5,1);glow.position.z=-1;sc.add(glow);
+const q=new Float32Array(2400);for(let i=0;i<2400;i+=3){const r=30+Math.random()*50,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);q[i]=r*Math.sin(b)*Math.cos(a);q[i+1]=r*Math.cos(b);q[i+2]=r*Math.sin(b)*Math.sin(a)}
+const sg=new T.BufferGeometry();sg.setAttribute("position",new T.BufferAttribute(q,3));stars=new T.Points(sg,new T.PointsMaterial({size:.25,color:0xaabbff}));sc.add(stars);
+for(let i=0;i<G.length;i++){const o=new T.Mesh(new T.IcosahedronGeometry(.07,0),new T.MeshBasicMaterial({color:new T.Color().setHSL(i/G.length,.7,.7)}));o.visible=false;sc.add(o);orb.push(o)}
+tCol=new T.Color(0xcdbfa0);tG=new T.Color(0xcdbfa0);nc=[new T.Color(NB[0][0]),new T.Color(NB[0][1])];
+for(let i=0;i<7;i++){const n=new T.Sprite(new T.SpriteMaterial({map:glow.material.map,color:nc[i%2].clone(),blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:.16}));n.position.set((Math.random()-.5)*70,(Math.random()-.5)*40,-35-Math.random()*15);n.scale.setScalar(28+Math.random()*22);n.userData={x:n.position.x,y:n.position.y};sc.add(n);neb.push(n)}
+ring=new T.Mesh(new T.RingGeometry(1.35,2,64),new T.MeshBasicMaterial({color:0xff9a3a,side:T.DoubleSide,transparent:true,opacity:.8,blending:T.AdditiveBlending,depthWrite:false}));ring.rotation.x=1.25;ring.visible=false;sc.add(ring);
+rs();addEventListener("resize",rs)}
+function rs(){if(!R)return;const cv=$("#cv"),w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+$("#cv").addEventListener("pointerdown",e=>{if(s.d<0)return;const r=$("#cv").getBoundingClientRect();
+if(R&&Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)>.36*Math.min(r.width,r.height))return;doClick(e.clientX,e.clientY)});
+function loop(now){const dt=Math.min((now-lp)/1000,.1);lp=now;if(R){pulse*=.88;const o=now/1000;
+if(s.d>=0&&Math.random()<Math.min(.12,Math.log10(PR+10)*.012))spawn();
+for(let i=fl3.length-1;i>=0;i--){const a=fl3[i];a.m.position.lerp(mesh.position,Math.min(1,dt*3.2));a.m.rotation.x+=dt*4;if(a.m.position.length()<tScale*1.1){sc.remove(a.m);fl3.splice(i,1);pulse=Math.max(pulse,.35)}}
+neb.forEach((n,i)=>{n.material.color.lerp(nc[i%2],.01);n.position.x=n.userData.x+Math.sin(o*.04+i)*5;n.position.y=n.userData.y+Math.cos(o*.03+i*2)*3;n.material.rotation=o*.01*(i+1)});
+ring.scale.setScalar(tScale*(1+.14*pulse));ring.rotation.z=o*.3;stars.rotation.x=o*.004;mesh.scale.setScalar(tScale*(1+.14*pulse));mesh.rotation.y=o*.25;mesh.rotation.x=Math.sin(o*.2)*.3;
+mesh.material.color.lerp(tCol,.04);glow.material.color.lerp(tG,.04);glow.scale.setScalar(3.6+tScale*2.2+pulse);
+const n=s.n.filter(v=>v>0).length;orb.forEach((b,i)=>{b.visible=i<n;const a=o*(.9-i*.05)+i*1.3,r=tScale*1.1+.6+i*.1;b.position.set(Math.cos(a)*r,Math.sin(a*.7+i)*.8,Math.sin(a)*r)});
+stars.rotation.y=o*.01;R.render(sc,cam)}requestAnimationFrame(loop)}
+let lw=Date.now();
+setInterval(()=>{const n=Date.now(),dt=Math.min((n-lw)/1000,28800);lw=n;if(s.d>=0){const fm=n<fz?7:1;add(PR*dt*(dt>10?.5+.1*s.pu[6]:fm));GP.forEach((v,i)=>s.pg[i]+=v*dt*(dt>10?.5:fm))}},100);
+setInterval(()=>{if(s.d<0)return;calc();
+A.forEach(a=>{if(!s.a[a.id]&&a.f()){s.a[a.id]=1;toast("🏆 Succès : "+a.n)}});
+while(s.st<ST.length&&s.T>=ST[s.st][0]){s.lg.push(ST[s.st][1]);toast("📖 "+ST[s.st][1],1);s.st++}
+let ti=0;TI.forEach((t,i)=>{if(s.t>=Math.pow(10,t[0]))ti=i});
+if(ti!=curTier){curTier=ti;const N=NB[ti],cs=$("#cv").style;cs.setProperty("--n1",N[0]);cs.setProperty("--n2",N[1]);cs.setProperty("--n3",N[2]);if(R){tCol.setHex(TI[ti][2]);tG.setHex(TI[ti][3]);nc[0].set(N[0]);nc[1].set(N[1]);tScale=.5+.07*ti;const m=mesh.material;m.emissive.setHex(ti>=5&&ti<8?TI[ti][2]:0);m.emissiveIntensity=.45;ring.visible=ti>=8}}
+$("#mat").textContent=f(s.m);$("#ps").textContent="+"+f(PR*(Date.now()<fz?7:1))+"/s"+(Date.now()<fz?" ⚡":"")+" · clic : "+f(CV);$("#tier").textContent=TI[ti][1]+(s.sh?" · "+s.sh+" éclats d’âme":"");
+render();tipShow()},250);
+function gold(){if(s.d<0||document.hidden)return;const d=document.createElement("div"),r=$("#cv").getBoundingClientRect();d.className="gold";d.textContent="☄️";d.style.left=r.left+30+Math.random()*(r.width-100)+"px";d.style.top=r.top+90+Math.random()*(r.height-190)+"px";
+d.onclick=()=>{d.remove();s.gm++;const k=Math.pow(1.5,s.pu[5]);if(Math.random()<.5){const v=Math.max(PR*150,CV*30)*k;add(v);toast("☄️ Météore doré : +"+f(v)+" de matière !")}else{fz=Date.now()+20000*k;toast("⚡ Frénésie : production ×7 pendant "+Math.round(20*k)+" s !")}};
+document.body.appendChild(d);setTimeout(()=>d.remove(),13000)}
+(function sch(){setTimeout(()=>{gold();sch()},45000+Math.random()*60000)})();
+setInterval(save,10000);addEventListener("beforeunload",save);
+if(s.d>=0){calc();const g=Math.min((Date.now()-s.last)/1000,28800);if(g>60&&PR>0){const v=PR*g*(.5+.1*s.pu[6]);add(v);toast("🌙 Pendant ton absence, tu as récolté "+f(v)+".")}}
+init3();requestAnimationFrame(loop);render(1);
+</script></body></html>
